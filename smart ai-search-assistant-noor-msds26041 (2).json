@@ -1,0 +1,170 @@
+{
+  "name": "smart ai-search-assistant-noor-msds26041",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Smart AI Research Assistant ",
+        "formDescription": "Enter a topic and choose what you want ",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Topic",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Output Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "notes"
+                  },
+                  {
+                    "option": "summary"
+                  },
+                  {
+                    "option": "quiz"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        -272,
+        16
+      ],
+      "id": "29c67948-d86f-4ba0-8bc7-3f6ff0a27e06",
+      "name": "On form submission",
+      "webhookId": "5fe2e47a-f63c-464e-a0cf-b39c369da135"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Topic: {{ $json.Topic }}\nOutput Type: {{ $json['Output Type'] }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        16,
+        16
+      ],
+      "id": "8d694a5c-8108-4fbd-b26d-14a7bc860b07",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        176
+      ],
+      "id": "8ae2fa06-6652-43a2-b481-dc06a4b900c0",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "AwUEIA17QLinuDOv",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        192,
+        192
+      ],
+      "id": "ef8f7c7b-cee2-42e1-906c-ab857e266c09",
+      "name": "Wikipedia"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Your result",
+        "completionMessage": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        368,
+        16
+      ],
+      "id": "ded6b32e-6cf0-4a55-911f-80be01bc5fc2",
+      "name": "Form",
+      "webhookId": "903a95a9-cde8-4a42-9cdf-acab39f57034"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7cb007b9-3c90-4b3f-8706-6875e565d23d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9b1187e7eb3b2119c996c16247aa2c2c43358d1b9f9374be957ad9cf3a3b1f9f"
+  },
+  "nodeGroups": [],
+  "id": "9gEoJOmTNd97dHjn",
+  "tags": []
+}
